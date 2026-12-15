@@ -1,0 +1,52 @@
+<div class="container pagina">
+  @if (carregando()) {
+    <p class="carregando">Carregando perfil…</p>
+  } @else if (erro()) {
+    <app-alerta tipo="erro">{{ erro() }}</app-alerta>
+  } @else if (usuario(); as u) {
+    <div class="colunas">
+      <aside class="cartao lateral">
+        <span class="avatar" aria-hidden="true">{{ iniciais() }}</span>
+        <p class="lateral__nome">{{ u.nome }}</p>
+        <p class="suave pequeno">
+          Cliente desde {{ clienteDesde() }}@if (totalPedidos() !== null) { · {{ totalPedidos() }} {{ totalPedidos() === 1 ? 'pedido' : 'pedidos' }} }
+        </p>
+        <nav aria-label="Seções do perfil">
+          <a routerLink="." fragment="dados-pessoais" class="ativo">Dados pessoais</a>
+          <a routerLink="." fragment="endereco">Endereço</a>
+          <a routerLink="/minhas-viagens">Minhas viagens</a>
+          <a routerLink="/" title="Sair é só visual: a API não tem login">Sair</a>
+        </nav>
+      </aside>
+
+      <div class="pilha">
+        <h1 class="titulo-pagina">Meu perfil</h1>
+
+        <section id="dados-pessoais" class="cartao" aria-labelledby="t-dados">
+          <h2 id="t-dados" class="titulo-secao">Dados pessoais</h2>
+          <dl class="dados">
+            <div><dt>Nome completo</dt><dd>{{ u.nome }}</dd></div>
+            <div><dt>E-mail</dt><dd>{{ u.email }}</dd></div>
+            <div><dt>Telefone</dt><dd>{{ mascaraTelefone(u.telefone) }}</dd></div>
+            <div><dt>CPF</dt><dd>{{ u.cpf | cpf }}</dd></div>
+          </dl>
+        </section>
+
+        <section id="endereco" class="cartao" aria-labelledby="t-endereco">
+          <h2 id="t-endereco" class="titulo-secao">Endereço</h2>
+          <dl class="dados">
+            <div><dt>CEP</dt><dd>{{ mascaraCep(u.endereco.cep) }}</dd></div>
+            <div><dt>Estado</dt><dd>{{ u.endereco.estado }}</dd></div>
+            <div><dt>Cidade</dt><dd>{{ u.endereco.cidade }}</dd></div>
+            <div><dt>Bairro</dt><dd>{{ u.endereco.bairro }}</dd></div>
+            <div><dt>Rua</dt><dd>{{ u.endereco.rua }}</dd></div>
+            <div><dt>Número</dt><dd>{{ u.endereco.numero }}</dd></div>
+            <div><dt>Complemento</dt><dd>{{ u.endereco.complemento || '—' }}</dd></div>
+          </dl>
+        </section>
+
+        <p class="suave pequeno">Seus dados aparecem como foram cadastrados. A API ainda não permite editar dados nem trocar a senha.</p>
+      </div>
+    </div>
+  }
+</div>
